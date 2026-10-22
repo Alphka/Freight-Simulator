@@ -136,4 +136,4 @@ O projeto não possui testes automatizados.
 
 ## Licença
 
-Este projeto está licenciado sob a [Licença ISC](LICENSE.md).
+[ISC](LICENSE.md) © 2022 Kayo Souza
