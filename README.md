@@ -30,11 +30,11 @@ A static website, written in TypeScript, that simulates the freight price of an 
 
 ## How it works
 
-![Screenshot of the order form](docs/screenshot-form.png)
+![Screenshot of the order form](.github/screenshot-form.png)
 
 On the home page, the user provides some personal data for identification, the data of the desired products and the destination address of the delivery.
 
-![Screenshot of the freight result page](docs/screenshot-result.png)
+![Screenshot of the freight result page](.github/screenshot-result.png)
 
 After the form is submitted, the site calculates the freight price using the product information, the distance between the origin and the delivery destination, among other data. The form is sent with the `GET` method to `fullfilled.html`, which reads the values from the URL; there is no backend.
 
@@ -124,7 +124,7 @@ src/
 ├── typings/         Type declarations
 ├── index.html       Order form page
 └── fullfilled.html  Result page
-docs/                Screenshots used in this README
+.github/              Screenshots used in this README
 vite.config.ts       Vite configuration
 tsconfig.json       TypeScript configuration (one project for the sources and the Vite config)
 vercel.json          Vercel configuration

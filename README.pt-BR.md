@@ -30,11 +30,11 @@ Um site estático, escrito em TypeScript, que simula o preço do frete de um ped
 
 ## Como funciona
 
-![Captura de tela do formulário do pedido](docs/screenshot-form.png)
+![Captura de tela do formulário do pedido](.github/screenshot-form.png)
 
 Na página inicial, é requisitado ao usuário alguns dados pessoais para identificação, os dados dos produtos desejados e o endereço de destino da entrega.
 
-![Captura de tela da página de resultado do frete](docs/screenshot-result.png)
+![Captura de tela da página de resultado do frete](.github/screenshot-result.png)
 
 Após os dados serem enviados, o site calcula o preço do frete usando as informações dos produtos, a distância entre a origem e o destino da entrega, entre outras informações. O formulário é enviado com o método `GET` para `fullfilled.html`, que lê os valores pela URL; não há backend.
 
@@ -124,7 +124,7 @@ src/
 ├── typings/         Declarações de tipos
 ├── index.html       Página do formulário do pedido
 └── fullfilled.html  Página de resultado
-docs/                Capturas de tela usadas neste README
+.github/              Capturas de tela usadas neste README
 vite.config.ts       Configuração do Vite
 tsconfig.json       Configuração do TypeScript (um único projeto para o código e o config do Vite)
 vercel.json          Configuração da Vercel

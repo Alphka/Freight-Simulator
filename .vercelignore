@@ -4,7 +4,6 @@
 .vscode
 .editorconfig
 .gitattributes
-docs
 dist
 .env*
 *.log
