@@ -4,7 +4,7 @@
 
 <div align="center">
 	<a href="https://github.com/Alphka/Freight-Simulator">
-		<img src="src/public/images/truck_logo_squared.png" alt="Alphka company logo" height="140">
+		<img src="public/images/truck_logo_squared.png" alt="Alphka company logo" height="140">
 	</a>
 	<h5>
 		Website prototype that calculates freight prices, requested by SENAI
@@ -22,11 +22,14 @@
 	<a href="LICENSE.md">
 		<img alt="License: ISC" src="https://img.shields.io/badge/License-ISC-5271FF?style=for-the-badge">
 	</a>
+	<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+	<img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
+	<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
 </p>
 
 ## Description
 
-A static website, written in TypeScript, that simulates the freight price of an order for the fictitious company Alphka. It was built as a prototype requested by SENAI (a course assignment). The interface is in Brazilian Portuguese.
+A Next.js (App Router) website that simulates the freight price of an order for the fictitious company Alphka. It was built as a prototype requested by SENAI (a course assignment). The interface is in Brazilian Portuguese.
 
 ## How it works
 
@@ -36,7 +39,7 @@ On the home page, the user provides some personal data for identification, the d
 
 ![Screenshot of the freight result page](.github/screenshot-result.png)
 
-After the form is submitted, the site calculates the freight price using the product information, the distance between the origin and the delivery destination, among other data. The form is sent with the `GET` method to `fullfilled.html`, which reads the values from the URL; there is no backend.
+After the form is submitted, the site calculates the freight price using the product information, the distance between the origin and the delivery destination, among other data. The form is sent with the `GET` method to `/fulfilled`, a server component that reads the values from the URL's search params; there is no backend or database.
 
 ## Features
 
@@ -56,18 +59,18 @@ The final freight price is the sum of all the previous costs and the minimum ser
 
 ## Tech stack
 
-- [TypeScript](https://www.typescriptlang.org/) (compiled as ES modules for the browser)
-- [Vite](https://vite.dev/) for the development server and the build (multi-page, with source maps)
-- [Sass](https://sass-lang.com/) for the styles
-- [Bootstrap 5](https://getbootstrap.com/) (only the Sass parts used by the site, bundled by Vite)
-- [IMask](https://imask.js.org/) for input masks (installed from npm and bundled)
+- [Next.js](https://nextjs.org/) (App Router, with Cache Components and Partial Prerendering)
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first config)
+- [IMask](https://imask.js.org/) for input masks
 - [pnpm](https://pnpm.io/) as the package manager
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) `22.12.0` or later (the minimum required by Vite 8; `22.12.0`, `24.22.1`, `26.3.0` and `26.12.1` were tested). The CI workflow builds the project on the latest release of Node.js 22, 24 and 26.
-- [pnpm](https://pnpm.io/) `11` or `12`. The exact version is pinned in the `packageManager` field of `package.json`, so it is selected automatically.
-- Internet access when using the CEP lookup, since it calls the ViaCEP API. Bootstrap and IMask are bundled with the site.
+- [Node.js](https://nodejs.org/) `22.18.0` or later. The CI workflow builds the project on the latest release of Node.js 22, 24 and 26.
+- [pnpm](https://pnpm.io/) `12`
+- Internet access when using the CEP lookup, since it calls the ViaCEP API.
 
 ## Installation
 
@@ -85,54 +88,48 @@ Start the development server (with hot reload):
 pnpm dev
 ```
 
-Build the site into the local `dist` folder and preview it:
+Build the site and start it in production mode:
 
 ```sh
 pnpm build
-pnpm preview
+pnpm start
 ```
-
-> [!NOTE]
-> The built files use `type="module"` scripts, which browsers do not run from local files (`file://`). Use `pnpm dev` or `pnpm preview`, or any static server.
 
 ### Scripts
 
 | Script | Description |
 | --- | --- |
-| `pnpm dev` | Starts the Vite development server |
-| `pnpm build` | Builds the pages, scripts and styles into `dist`, with source maps |
-| `pnpm preview` | Serves the `dist` folder locally |
-| `pnpm typecheck` | Type-checks the Vite configuration and the TypeScript sources without emitting files |
+| `pnpm dev` | Starts the Next.js development server |
+| `pnpm build` | Builds the app for production |
+| `pnpm start` | Starts the production server from the build output |
+| `pnpm lint` | Runs ESLint and cspell over the whole repo |
+| `pnpm lint:fix` | Runs ESLint with `--fix` (does not run cspell) |
+| `pnpm tsc` | Generates the route types and type-checks the project without emitting files |
 
 ## Browser support
 
-The supported browsers are listed in the `browserslist` field of `package.json` (Chrome and Edge 111+, Firefox 114+, Safari and iOS 16.4+). They match the default `build.target` of Vite, and are also used to prefix and minify the CSS.
+The supported browsers are listed in the `browserslist` field of `package.json` (Chrome and Edge 111+, Firefox 114+, Safari and iOS 16.4+).
 
 ## Deployment
 
-The site is static and is deployed on [Vercel](https://vercel.com/). The [`vercel.json`](vercel.json) file sets the Vite framework and the `dist` output directory, so the project settings in the dashboard do not need to be changed. Vercel installs the dependencies with pnpm because of `pnpm-lock.yaml`.
-
-The file also sets long-lived cache headers for the hashed files in `/assets` and security headers, including a Content Security Policy that only allows the site itself and the ViaCEP API. If the site starts to use another external service, add its origin to the matching directive (for example `connect-src`) in `vercel.json`.
+The site is deployed on [Vercel](https://vercel.com/), which auto-detects the Next.js framework and installs the dependencies with pnpm because of `pnpm-lock.yaml`. Security headers, including a Content Security Policy that only allows the site itself and the ViaCEP API, are set in [`next.config.ts`](next.config.ts). If the site starts to use another external service, add its origin to the matching directive (for example `connect-src`).
 
 ## Project structure
 
 ```text
-src/
-├── public/          Files copied as they are to the root of the build (images and web manifest)
-├── scripts/         TypeScript source (including data.ts with cities, products and prices)
-├── styles/          Sass stylesheets (main.scss imports the Bootstrap parts in use)
-├── typings/         Type declarations
-├── index.html       Order form page
-└── fullfilled.html  Result page
-.github/              Screenshots used in this README
-vite.config.ts       Vite configuration
-tsconfig.json       TypeScript configuration (one project for the sources and the Vite config)
-vercel.json          Vercel configuration
+src/app/
+├── components/         FreightForm (the order form) and ProductRow (one product fieldset)
+├── fulfilled/          The result route: page.tsx, the FulfilledResult server component and the freight calculation
+├── helpers/            CEP mask configuration, the ViaCEP client and form validation helpers
+├── data.ts             Cities, products, prices and truck/box dimensions
+├── types.ts            Type declarations
+├── layout.tsx          Root layout, global styles and metadata
+├── page.tsx            The order form page
+└── globals.css         Tailwind CSS (CSS-first config, component classes for the form)
+public/                 Images and the web manifest, served as-is
+.github/                Screenshots used in this README
+next.config.ts          Next.js configuration, including the security headers
 ```
-
-## Tests
-
-The project has no automated tests.
 
 ## License
 

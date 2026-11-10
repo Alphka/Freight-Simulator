@@ -4,7 +4,7 @@
 
 <div align="center">
 	<a href="https://github.com/Alphka/Freight-Simulator">
-		<img src="src/public/images/truck_logo_squared.png" alt="Logotipo da empresa Alphka" height="140">
+		<img src="public/images/truck_logo_squared.png" alt="Logotipo da empresa Alphka" height="140">
 	</a>
 	<h5>
 		Protótipo de site para calcular fretes requisitado pelo Senai
@@ -22,11 +22,14 @@
 	<a href="LICENSE.md">
 		<img alt="Licença: ISC" src="https://img.shields.io/badge/Licen%C3%A7a-ISC-5271FF?style=for-the-badge">
 	</a>
+	<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+	<img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
+	<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
 </p>
 
 ## Descrição
 
-Um site estático, escrito em TypeScript, que simula o preço do frete de um pedido para a empresa fictícia Alphka. Foi criado como protótipo requisitado pelo Senai (trabalho de curso). A interface é em português do Brasil.
+Um site em Next.js (App Router) que simula o preço do frete de um pedido para a empresa fictícia Alphka. Foi criado como protótipo requisitado pelo Senai (trabalho de curso). A interface é em português do Brasil.
 
 ## Como funciona
 
@@ -36,7 +39,7 @@ Na página inicial, é requisitado ao usuário alguns dados pessoais para identi
 
 ![Captura de tela da página de resultado do frete](.github/screenshot-result.png)
 
-Após os dados serem enviados, o site calcula o preço do frete usando as informações dos produtos, a distância entre a origem e o destino da entrega, entre outras informações. O formulário é enviado com o método `GET` para `fullfilled.html`, que lê os valores pela URL; não há backend.
+Após os dados serem enviados, o site calcula o preço do frete usando as informações dos produtos, a distância entre a origem e o destino da entrega, entre outras informações. O formulário é enviado com o método `GET` para `/fulfilled`, um server component que lê os valores pelos parâmetros da URL; não há backend nem banco de dados.
 
 ## Funcionalidades
 
@@ -56,18 +59,18 @@ O preço final do frete é a soma de todos os custos anteriores com o preço mí
 
 ## Tecnologias
 
-- [TypeScript](https://www.typescriptlang.org/) (compilado como módulos ES para o navegador)
-- [Vite](https://vite.dev/) para o servidor de desenvolvimento e o build (multi-página, com source maps)
-- [Sass](https://sass-lang.com/) para os estilos
-- [Bootstrap 5](https://getbootstrap.com/) (apenas as partes em Sass usadas pelo site, empacotadas pelo Vite)
-- [IMask](https://imask.js.org/) para máscaras de campos (instalado pelo npm e empacotado)
+- [Next.js](https://nextjs.org/) (App Router, com Cache Components e Partial Prerendering)
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) v4 (configuração CSS-first)
+- [IMask](https://imask.js.org/) para máscaras de campos
 - [pnpm](https://pnpm.io/) como gerenciador de pacotes
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) `22.12.0` ou superior (o mínimo exigido pelo Vite 8; `22.12.0`, `24.22.1`, `26.3.0` e `26.12.1` foram testadas). O workflow de CI compila o projeto com a versão mais recente do Node.js 22, 24 e 26.
-- [pnpm](https://pnpm.io/) `11` ou `12`. A versão exata está fixada no campo `packageManager` do `package.json`, então ela é selecionada automaticamente.
-- Acesso à internet ao usar a consulta de CEP, pois ela chama a API do ViaCEP. Bootstrap e IMask são empacotados junto com o site.
+- [Node.js](https://nodejs.org/) `22.18.0` ou superior. O workflow de CI compila o projeto com a versão mais recente do Node.js 22, 24 e 26.
+- [pnpm](https://pnpm.io/) `12`
+- Acesso à internet ao usar a consulta de CEP, pois ela chama a API do ViaCEP.
 
 ## Instalação
 
@@ -85,54 +88,48 @@ Inicie o servidor de desenvolvimento (com recarregamento automático):
 pnpm dev
 ```
 
-Compile o site para a pasta local `dist` e visualize o resultado:
+Compile o site e inicie-o em modo de produção:
 
 ```sh
 pnpm build
-pnpm preview
+pnpm start
 ```
-
-> [!NOTE]
-> Os arquivos compilados usam scripts com `type="module"`, que os navegadores não executam a partir de arquivos locais (`file://`). Use `pnpm dev` ou `pnpm preview`, ou qualquer servidor estático.
 
 ### Scripts
 
 | Script | Descrição |
 | --- | --- |
-| `pnpm dev` | Inicia o servidor de desenvolvimento do Vite |
-| `pnpm build` | Compila páginas, scripts e estilos para `dist`, com source maps |
-| `pnpm preview` | Serve a pasta `dist` localmente |
-| `pnpm typecheck` | Verifica os tipos da configuração do Vite e dos fontes TypeScript sem gerar arquivos |
+| `pnpm dev` | Inicia o servidor de desenvolvimento do Next.js |
+| `pnpm build` | Compila a aplicação para produção |
+| `pnpm start` | Inicia o servidor de produção a partir do build |
+| `pnpm lint` | Executa o ESLint e o cspell em todo o repositório |
+| `pnpm lint:fix` | Executa o ESLint com `--fix` (não executa o cspell) |
+| `pnpm tsc` | Gera os tipos das rotas e verifica os tipos do projeto sem gerar arquivos |
 
 ## Navegadores suportados
 
-Os navegadores suportados estão listados no campo `browserslist` do `package.json` (Chrome e Edge 111+, Firefox 114+, Safari e iOS 16.4+). Eles correspondem ao `build.target` padrão do Vite e também são usados para adicionar prefixos e minificar o CSS.
+Os navegadores suportados estão listados no campo `browserslist` do `package.json` (Chrome e Edge 111+, Firefox 114+, Safari e iOS 16.4+).
 
 ## Deploy
 
-O site é estático e é publicado na [Vercel](https://vercel.com/). O arquivo [`vercel.json`](vercel.json) define o framework Vite e a pasta de saída `dist`, então as configurações do projeto no painel não precisam ser alteradas. A Vercel instala as dependências com pnpm por causa do `pnpm-lock.yaml`.
-
-O arquivo também define cabeçalhos de cache de longa duração para os arquivos com hash em `/assets` e cabeçalhos de segurança, incluindo uma Content Security Policy que só permite o próprio site e a API do ViaCEP. Se o site passar a usar outro serviço externo, adicione a origem dele na diretiva correspondente (por exemplo `connect-src`) em `vercel.json`.
+O site é publicado na [Vercel](https://vercel.com/), que detecta automaticamente o framework Next.js e instala as dependências com pnpm por causa do `pnpm-lock.yaml`. Os cabeçalhos de segurança, incluindo uma Content Security Policy que só permite o próprio site e a API do ViaCEP, estão definidos em [`next.config.ts`](next.config.ts). Se o site passar a usar outro serviço externo, adicione a origem dele na diretiva correspondente (por exemplo `connect-src`).
 
 ## Estrutura do projeto
 
 ```text
-src/
-├── public/          Arquivos copiados sem alteração para a raiz do build (imagens e web manifest)
-├── scripts/         Código TypeScript (inclui data.ts com cidades, produtos e preços)
-├── styles/          Estilos em Sass (main.scss importa as partes do Bootstrap em uso)
-├── typings/         Declarações de tipos
-├── index.html       Página do formulário do pedido
-└── fullfilled.html  Página de resultado
-.github/              Capturas de tela usadas neste README
-vite.config.ts       Configuração do Vite
-tsconfig.json       Configuração do TypeScript (um único projeto para o código e o config do Vite)
-vercel.json          Configuração da Vercel
+src/app/
+├── components/         FreightForm (o formulário do pedido) e ProductRow (um grupo de campos de produto)
+├── fulfilled/          A rota de resultado: page.tsx, o server component FulfilledResult e o cálculo do frete
+├── helpers/            Configuração da máscara de CEP, o cliente do ViaCEP e os validadores do formulário
+├── data.ts             Cidades, produtos, preços e dimensões do caminhão/caixa
+├── types.ts            Declarações de tipos
+├── layout.tsx          Layout raiz, estilos globais e metadados
+├── page.tsx            Página do formulário do pedido
+└── globals.css         Tailwind CSS (configuração CSS-first, classes de componente para o formulário)
+public/                 Imagens e o web manifest, servidos como estão
+.github/                Capturas de tela usadas neste README
+next.config.ts          Configuração do Next.js, incluindo os cabeçalhos de segurança
 ```
-
-## Testes
-
-O projeto não possui testes automatizados.
 
 ## Licença
 
