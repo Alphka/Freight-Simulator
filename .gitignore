@@ -5,8 +5,11 @@ node_modules/
 .yarn/
 
 # Build output
+.next/
+out/
 dist/
 *.tsbuildinfo
+next-env.d.ts
 
 # Vercel
 .vercel/
@@ -28,7 +31,6 @@ yarn-error.log*
 .cache/
 .temp/
 .tmp/
-.vite/
 .sass-cache/
 .eslintcache
 .cspellcache

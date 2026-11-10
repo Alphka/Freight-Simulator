@@ -1,4 +1,4 @@
-import type { Data } from "../typings/index"
+import type { IData } from "./types"
 
 export default {
 	freightPrice: 110,
@@ -80,27 +80,27 @@ export default {
 	],
 	productsSizes: {
 		letters: {
-			"PP": {
+			PP: {
 				width: 37,
 				height: 57
 			},
-			"P": {
+			P: {
 				width: 39,
 				height: 59
 			},
-			"M": {
+			M: {
 				width: 61,
 				height: 42
 			},
-			"G": {
+			G: {
 				width: 45,
 				height: 63
 			},
-			"GG": {
+			GG: {
 				width: 46,
 				height: 65
 			},
-			"XGG": {
+			XGG: {
 				width: 114,
 				height: 76
 			}
@@ -157,4 +157,4 @@ export default {
 		}
 	},
 	cubageFactor: 300
-} as Data
+} as IData

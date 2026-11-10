@@ -1,7 +1,7 @@
 export type LetterSizes = "PP" | "P" | "M" | "G" | "GG" | "XGG"
 export type CepStructure = `${string}-${string}`
 
-export interface City {
+export interface ICity {
 	id: number
 	cep: CepStructure | CepStructure[]
 	name: string
@@ -23,11 +23,16 @@ export interface City {
 	}
 }
 
-export interface Product {
+export interface IProduct {
 	id: number
 	name: string
 	price: number
 	sizeType: "letter" | "number"
+}
+
+export type ExtendedProduct = IProduct & {
+	quantity: number
+	productSize: string
 }
 
 type BasicDimensions = {
@@ -44,23 +49,7 @@ export type Dimensions<T extends boolean = false> = T extends true ? BasicDimens
 	readonly cubicSpace: number
 } : BasicDimensions
 
-export interface Data {
-	/** Data of the available cities */
-	cities: City[]
-	/** Price in cents per kilometer */
-	freightPrice: number
-	freightMinimumPrice: number
-	/** Data of the available products for sale */
-	products: Product[]
-	productsSizes: {
-		letters: {
-			[size in LetterSizes]: Dimensions<false>
-		}
-		numbers: {
-			[size: number]: Dimensions
-		}
-		customSizePrice: number
-	}
+export interface IData {
 	/** Truck information */
 	truck: {
 		/** Truck capacity in kilograms */
@@ -70,6 +59,10 @@ export interface Data {
 		/** Price in cents per ton */
 		pricePerTon: number
 	}
+	/** Data of the available cities */
+	cities: ICity[]
+	/** Data of the available products for sale */
+	products: IProduct[]
 	/** Box default configuration for custom sizes */
 	boxDefault: {
 		/** Max quantity a box can fit */
@@ -78,27 +71,16 @@ export interface Data {
 		dimensions: Dimensions<true>
 	}
 	cubageFactor: number
-}
-
-export interface Elements {
-	cep: HTMLInputElement
-	city: HTMLSelectElement
-	form: HTMLFormElement
-	email: HTMLInputElement
-	street: HTMLInputElement
-	district: HTMLInputElement
-	products: ProductElement[]
-	addProduct: HTMLButtonElement
-	clientName: HTMLInputElement
-	complement: HTMLInputElement
-	houseNumber: HTMLInputElement
-	productsContainer: HTMLFieldSetElement
-}
-
-export interface ProductElement {
-	element: HTMLSelectElement
-	container: HTMLDivElement
-	sizeElement: HTMLInputElement
-	sizesDatalist: HTMLDataListElement
-	quantityElement: HTMLInputElement
+	/** Price in cents per kilometer */
+	freightPrice: number
+	productsSizes: {
+		letters: {
+			[size in LetterSizes]: Dimensions
+		}
+		numbers: {
+			[size: number]: Dimensions
+		}
+		customSizePrice: number
+	}
+	freightMinimumPrice: number
 }

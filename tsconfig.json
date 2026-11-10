@@ -1,26 +1,53 @@
 {
 	"compilerOptions": {
-		"target": "ESNext",
 		"module": "ESNext",
+		"target": "ES2024",
+		"allowJs": true,
+		"checkJs": true,
+		"strict": true,
+		"jsx": "react-jsx",
 		"moduleResolution": "Bundler",
-		"lib": [
-			"ESNext",
-			"DOM",
-			"DOM.Iterable"
-		],
+		"isolatedModules": true,
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+		"allowArbitraryExtensions": true,
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"incremental": true,
 		"types": [
-			"vite/client",
 			"node"
 		],
-		"strict": true,
-		"noEmit": true,
-		"isolatedModules": true,
-		"verbatimModuleSyntax": true,
-		"skipLibCheck": true,
-		"forceConsistentCasingInFileNames": true
+		"lib": [
+			"DOM",
+			"DOM.Iterable",
+			"ESNext"
+		],
+		"plugins": [
+			{ "name": "next" }
+		],
+		"paths": {
+			"@components/*": ["./src/app/components/*"],
+			"@app/*": ["./src/app/*"]
+		},
+		"noEmit": true
 	},
 	"include": [
-		"src",
-		"vite.config.ts"
-	]
+		"**/*.ts",
+		"**/*.tsx",
+		"**/*.js",
+		"**/*.jsx",
+		"**/*.mjs",
+		"next-env.d.ts",
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"dist"
+	],
+	"typeAcquisition": {
+		"enable": true
+	}
 }
