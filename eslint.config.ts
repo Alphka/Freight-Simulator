@@ -26,6 +26,8 @@ export default defineConfig([
 	{
 		ignores: [
 			"node_modules/**",
+			".agents/**",
+			".claude/**",
 			".vscode/**",
 			".next/**",
 			"dist/**",
